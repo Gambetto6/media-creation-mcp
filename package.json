@@ -1,0 +1,25 @@
+{
+  "name": "media-creation-mcp",
+  "version": "1.0.0-rc.13",
+  "type": "module",
+  "description": "Media Creation的本地与 OAuth 远程 MCP 适配",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "media-creation-mcp": "./media-creation-mcp.mjs"
+  },
+  "scripts": {
+    "start": "node media-creation-mcp.mjs",
+    "start:http": "node media-creation-mcp.mjs --http",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "busboy": "1.6.0",
+    "express": "^5.1.0",
+    "ipaddr.js": "2.3.0",
+    "proper-lockfile": "4.1.2",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,29 @@
+# 部署候选模板；固定版本并取得上线确认后才可安装。
+[Unit]
+Description=Media Gateway AI creation MCP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=media-creation
+Group=media-creation
+WorkingDirectory=/opt/media-creation-mcp/current
+EnvironmentFile=/etc/media-creation-mcp.env
+ExecStart=/usr/bin/node /opt/media-creation-mcp/current/media-creation-mcp.mjs --http
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=200
+StateDirectory=media-creation-mcp
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/media-creation-mcp
+MemoryMax=768M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target
